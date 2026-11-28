@@ -1,0 +1,73 @@
+<main class="route-page interior-page rooms-page">
+  <section class="page-intro page-intro-sand">
+    <p class="eyebrow">ROOMS &amp; COTTAGES</p>
+    <h1>Find your place to <em>land.</em></h1>
+    <p>Each space has its own character. Take a closer look, choose the one that feels right, and ask us about your dates.</p>
+  </section>
+
+  <section class="section-wrap room-list">
+    @for (room of hotel.rooms; track room.id; let i = $index) {
+      <article class="room-detail-card" [class.is-selected]="hotel.selectedRoom().id === room.id">
+        <button class="room-detail-image" [class.is-contained]="room.images[0].fit === 'contain'" type="button" [attr.aria-label]="'View ' + room.images.length + ' photos of ' + room.name" (click)="openLightbox(i)">
+          <img [src]="room.images[0].src" [alt]="room.images[0].alt" />
+          <span class="room-image-open" aria-hidden="true">View {{ room.images.length }} photos <span>↗</span></span>
+        </button>
+        <div class="room-detail-copy">
+          <p class="eyebrow">A GOOD NIGHT BY THE SEA</p>
+          <div class="room-badges" aria-label="Room highlights">
+            @for (badge of room.badges; track badge) {
+              <span class="room-badge">{{ badge }}</span>
+            }
+          </div>
+          <h2>{{ room.name }}</h2>
+          <p class="room-tagline">{{ room.tagline }}</p>
+          <p class="room-description">{{ room.description }}</p>
+          <div class="room-rate">
+            <span class="room-rate-label">Rate</span>
+            <strong>{{ room.rate }}</strong>
+            <span class="room-rate-period">/ night</span>
+            <small>{{ room.rateNote }}</small>
+          </div>
+          <dl class="room-specs">
+            <div><dt>Capacity</dt><dd>{{ room.capacity }}</dd></div>
+            <div><dt>Bed</dt><dd>{{ room.bed }}</dd></div>
+            <div><dt>Floor area</dt><dd>{{ room.floorArea }}</dd></div>
+          </dl>
+          <div class="room-amenities">
+            <h3>Key amenities</h3>
+            <ul>
+              @for (amenity of room.amenities; track amenity) {
+                <li>{{ amenity }}</li>
+              }
+            </ul>
+          </div>
+          <div class="room-detail-actions">
+            <button class="button button-dark" type="button" [attr.aria-pressed]="hotel.selectedRoom().id === room.id" (click)="hotel.selectRoom(room)">
+              {{ hotel.selectedRoom().id === room.id ? 'Selected room' : 'Choose this room' }}
+            </button>
+            <a class="text-link" routerLink="/contact" [queryParams]="{ room: room.id }" (click)="hotel.selectRoom(room)">Ask about this room <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="selection-banner">
+    <p><span class="eyebrow eyebrow-light">YOUR CURRENT PICK</span><strong>{{ hotel.selectedRoom().name }}</strong></p>
+    <a class="button button-sand" routerLink="/contact" [queryParams]="{ room: hotel.selectedRoom().id }">Check your dates <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+@if (lightboxOpen) {
+  <div class="lightbox-backdrop" role="presentation" (click)="closeLightbox()">
+    <section class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Room photo viewer" tabindex="-1" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" type="button" aria-label="Close photo viewer" (click)="closeLightbox()">×</button>
+      <button class="lightbox-nav" type="button" aria-label="Previous room photo" (click)="previousRoomImage()">←</button>
+      <figure class="lightbox-figure" [class.is-contained]="activeImage.fit === 'contain'">
+        <img [src]="activeImage.src" [alt]="activeImage.alt" />
+        <figcaption><span>{{ activeRoom.name }}</span><small>{{ roomPhotoNumber }}</small></figcaption>
+      </figure>
+      <button class="lightbox-nav" type="button" aria-label="Next room photo" (click)="nextRoomImage()">→</button>
+    </section>
+  </div>
+}

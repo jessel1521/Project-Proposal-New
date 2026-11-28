@@ -1,0 +1,79 @@
+<main class="route-page interior-page tours-page">
+  <section class="page-intro page-intro-green">
+    <p class="eyebrow eyebrow-light">MAKE YOUR DAYS YOURS</p>
+    <h1>A little more <em>adventure.</em></h1>
+    <p>From a morning in the water to a slow dinner after sunset, ask us about local experiences and simple add-ons.</p>
+  </section>
+
+  <section class="tour-feature section-wrap">
+    <div class="tour-feature-image"><img src="/images/beachfront-garden.png" alt="Palm-lined garden and cottages by the coast" /></div>
+    <div class="tour-feature-copy">
+      <p class="eyebrow">MOALBOAL, AT YOUR OWN PACE</p>
+      <h2>Out in the blue.<br /><em>Back for sunset.</em></h2>
+      <p>The sardine run and sea turtles are among the reasons people come to this coastline. Ask the team about trusted local guides, sea conditions and respectful wildlife viewing.</p>
+      <a class="button button-dark" routerLink="/contact">Plan with the hotel <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="addons-section">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">A FEW IDEAS FOR YOUR STAY</p><h2>Choose your kind of <em>day.</em></h2></div>
+        <p class="section-subtitle">Suggestions only—ask about current availability and local operators.</p>
+      </div>
+      <div class="tour-filters" role="group" aria-label="Filter experiences">
+        <button type="button" [class.is-active]="activeCategory === 'all'" [attr.aria-pressed]="activeCategory === 'all'" (click)="setCategory('all')">All ideas</button>
+        <button type="button" [class.is-active]="activeCategory === 'water'" [attr.aria-pressed]="activeCategory === 'water'" (click)="setCategory('water')">On the water</button>
+        <button type="button" [class.is-active]="activeCategory === 'resort'" [attr.aria-pressed]="activeCategory === 'resort'" (click)="setCategory('resort')">At the resort</button>
+      </div>
+      <div class="addon-grid">
+        @for (addOn of visibleAddOns; track addOn.id) {
+          <article class="addon-card">
+            <div class="addon-image"><img [src]="addOn.image" [alt]="addOn.imageAlt" loading="lazy" /></div>
+            <div class="addon-copy">
+              <p class="eyebrow">{{ addOn.duration }}</p>
+              <h3>{{ addOn.title }}</h3>
+              <p>{{ addOn.description }}</p>
+              <a class="text-link" routerLink="/contact" [queryParams]="{ addOn: addOn.id }" (click)="chooseAddOn(addOn)">Ask us about this <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="property-gallery section-wrap">
+    <div class="section-heading">
+      <div><p class="eyebrow">A FEW MORE CORNERS</p><h2>Look around <em>a little.</em></h2></div>
+      <p class="section-subtitle">Select a photo to open the full viewer.</p>
+    </div>
+    <div class="property-photo-grid">
+      @for (photo of hotel.photos; track photo.id; let i = $index) {
+        <button class="property-photo" type="button" (click)="openLightbox(i)" [attr.aria-label]="'View ' + photo.caption">
+          <img [src]="photo.src" [alt]="photo.alt" [class.is-contained]="photo.fit === 'contain'" loading="lazy" />
+          <span>{{ photo.caption }} <span aria-hidden="true">↗</span></span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="route-cta">
+    <p class="eyebrow eyebrow-light">SOMETHING CATCH YOUR EYE?</p>
+    <h2>We’ll help you plan <em>the details.</em></h2>
+    <a class="button button-sand" routerLink="/contact">Ask about your stay <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+
+@if (lightboxOpen) {
+  <div class="lightbox-backdrop" role="presentation" (click)="closeLightbox()">
+    <section class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Resort photo viewer" tabindex="-1" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" type="button" aria-label="Close photo viewer" (click)="closeLightbox()">×</button>
+      <button class="lightbox-nav" type="button" aria-label="Previous photo" (click)="previousPhoto()">←</button>
+      <figure class="lightbox-figure" [class.is-contained]="activePhoto.fit === 'contain'">
+        <img [src]="activePhoto.src" [alt]="activePhoto.alt" />
+        <figcaption><span>{{ activePhoto.caption }}</span><small>{{ photoNumber }} / {{ hotel.photos.length }}</small></figcaption>
+      </figure>
+      <button class="lightbox-nav" type="button" aria-label="Next photo" (click)="nextPhoto()">→</button>
+    </section>
+  </div>
+}

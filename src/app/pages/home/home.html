@@ -1,0 +1,83 @@
+<main class="route-page home-page">
+  <section class="home-hero">
+    <div class="home-hero-image">
+      <img src="/images/cottage-exterior.png" alt="Traditional thatched cottages among palms" />
+    </div>
+    <div class="home-hero-shade"></div>
+    <div class="home-hero-content">
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> PANAGSAMA BEACH · MOALBOAL, CEBU</p>
+      <h1>A little closer<br />to the <em>sea.</em></h1>
+      <p class="hero-lede">A warm island welcome, a room of your own, and the coast just outside.</p>
+      <div class="hero-actions">
+        <a class="button button-sand" routerLink="/rooms">Explore the rooms <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" [href]="hotel.whatsappUrl" target="_blank" rel="noopener noreferrer">Chat with us</a>
+      </div>
+      <div class="home-rating">
+        <span class="rating-stars" aria-label="Five stars">★★★★★</span>
+        <span><strong>4.7 / 5</strong><small>Guest rating</small></span>
+      </div>
+    </div>
+    <div class="hero-photo-caption">YOUR MOALBOAL HIDEAWAY <span>01 — 04</span></div>
+  </section>
+
+  <section class="home-intro section-wrap">
+    <div>
+      <p class="eyebrow">A STAY THAT FEELS LIKE AN EXHALE</p>
+      <h2>Come for the coast.<br /><em>Stay for the feeling.</em></h2>
+    </div>
+    <div class="home-intro-copy">
+      <p>Settle into a slower rhythm on Cebu’s celebrated coastline. Spend the day by the water, discover the sardine run with a local guide, then come back to a space that feels easy and unhurried.</p>
+      <a class="text-link" routerLink="/tours">Explore things to do <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-highlights">
+      <article><span class="highlight-number">01</span><h3>Close to the coast</h3><p>Panagsama Beach and its clear-water adventures are just around the corner.</p></article>
+      <article><span class="highlight-number">02</span><h3>Rooms with character</h3><p>Choose an easy standard room, a warm bamboo suite, or a cottage with its own porch.</p></article>
+      <article><span class="highlight-number">03</span><h3>Time well spent</h3><p>Keep the day simple: snorkel, swim, eat well, and stay for the sunset.</p></article>
+    </div>
+  </section>
+
+  <section class="home-rooms">
+    <div class="section-wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">ROOM FOR YOUR KIND OF STAY</p><h2>Find your place to <em>land.</em></h2></div>
+        <a class="text-link" routerLink="/rooms">All rooms <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="home-room-grid">
+        @for (room of hotel.rooms; track room.id) {
+          <a class="home-room-card" routerLink="/rooms">
+            <div class="home-room-image" [class.is-contained]="room.images[0].fit === 'contain'">
+              <img [src]="room.images[0].src" [alt]="room.images[0].alt" loading="lazy" />
+              <span class="home-room-badge">{{ room.badges[0] }}</span>
+              <span class="home-room-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="home-room-caption">
+              <h3>{{ room.name }}</h3>
+              <p class="home-room-tagline">{{ room.tagline }}</p>
+              <p class="home-room-rate"><strong>{{ room.rate }}</strong> / night <span>·</span> {{ room.guests }}</p>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-story section-wrap">
+    <div class="story-image"><img src="/images/restaurant-interior.png" alt="The hotel's warm, open-air restaurant" loading="lazy" /></div>
+    <div class="story-copy">
+      <p class="eyebrow">MAKE A LITTLE MORE OF YOUR STAY</p>
+      <h2>Good days, from<br /><em>shore to supper.</em></h2>
+      <p>Ask about local snorkeling, nearby sea turtle spots, and an easy dinner at the resort restaurant. We’ll help you plan around the tides and take each day as it comes.</p>
+      <a class="button button-dark" routerLink="/tours">Tours &amp; add-ons <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="home-final-cta">
+    <p class="eyebrow eyebrow-light">YOUR CEBU COASTAL ESCAPE</p>
+    <h2>Ready when <em>you are.</em></h2>
+    <p>Tell us your dates and we’ll help you find the right room.</p>
+    <div class="hero-actions">
+      <a class="button button-sand" routerLink="/contact">Plan your stay <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline" [href]="hotel.messengerUrl" target="_blank" rel="noopener noreferrer">Message us</a>
+    </div>
+  </section>
+</main>
