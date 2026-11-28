@@ -32,9 +32,9 @@ describe('hotel website routes and selection', () => {
 
     expect(rooms.map((room) => room.images.length)).toEqual([3, 3, 3]);
     expect(rooms.map((room) => room.images[0].src)).toEqual([
-      '/images/standard-room-wide.png',
-      '/images/bamboo-suite-interior.png',
-      '/images/bamboo-cottage-lounge.png',
+      'images/standard-room-wide.png',
+      'images/bamboo-suite-interior.png',
+      'images/bamboo-cottage-lounge.png',
     ]);
     expect(rooms.map(({ rate, capacity, bed, floorArea, badges }) => ({
       rate,
@@ -85,14 +85,14 @@ describe('hotel website routes and selection', () => {
     rooms.openLightbox(0);
     expect(rooms.lightboxOpen).toBe(true);
     expect(rooms.activeRoom.id).toBe('standard');
-    expect(rooms.activeImage.src).toBe('/images/standard-room-wide.png');
+    expect(rooms.activeImage.src).toBe('images/standard-room-wide.png');
     expect(rooms.roomPhotoNumber).toBe('01 / 03');
 
     rooms.nextRoomImage();
-    expect(rooms.activeImage.src).toBe('/images/standard-room-detail.png');
+    expect(rooms.activeImage.src).toBe('images/standard-room-detail.png');
 
     rooms.previousRoomImage();
-    expect(rooms.activeImage.src).toBe('/images/standard-room-wide.png');
+    expect(rooms.activeImage.src).toBe('images/standard-room-wide.png');
 
     rooms.closeLightbox();
     expect(rooms.lightboxOpen).toBe(false);

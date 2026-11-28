@@ -11,6 +11,10 @@ npm start
 
 The Angular CLI dev server runs at `http://localhost:5173`. Create a production build with `npm run build`; run unit tests with `npm test`.
 
+## GitHub Pages
+
+The production build uses the repository subpath `/Project-Proposal-New/`, and image and favicon URLs are relative to that base. Publish the contents of `dist/amihan-cove/browser` to GitHub Pages.
+
 ## Before presenting
 
 - Replace the sample hotel name, rating, location details and room descriptions.

@@ -66,17 +66,17 @@ export class HotelContent {
       ],
       images: [
         {
-          src: '/images/standard-room-wide.png',
+          src: 'images/standard-room-wide.png',
           alt: 'Standard room with a queen bed and a sitting area',
           fit: 'contain',
         },
         {
-          src: '/images/standard-room-detail.png',
+          src: 'images/standard-room-detail.png',
           alt: 'Standard room queen bed with fresh linens and pillows',
           fit: 'contain',
         },
         {
-          src: '/images/standard-room.png',
+          src: 'images/standard-room.png',
           alt: 'Standard guest room with a double bed and tiled floor',
           fit: 'contain',
         },
@@ -106,17 +106,17 @@ export class HotelContent {
       ],
       images: [
         {
-          src: '/images/bamboo-suite-interior.png',
+          src: 'images/bamboo-suite-interior.png',
           alt: 'Bamboo suite bedroom with a canopy bed and woven wood details',
           fit: 'contain',
         },
         {
-          src: '/images/bamboo-suite-bathroom.png',
+          src: 'images/bamboo-suite-bathroom.png',
           alt: 'Bamboo suite bathroom with a walk-in shower and natural finishes',
           fit: 'contain',
         },
         {
-          src: '/images/bamboo-suite.png',
+          src: 'images/bamboo-suite.png',
           alt: 'Bamboo suite with a bed, woven walls and a small lounge area',
           fit: 'contain',
         },
@@ -146,17 +146,17 @@ export class HotelContent {
       ],
       images: [
         {
-          src: '/images/bamboo-cottage-lounge.png',
+          src: 'images/bamboo-cottage-lounge.png',
           alt: 'Bamboo cottage lounge with built-in seating and a timber interior',
           fit: 'contain',
         },
         {
-          src: '/images/bamboo-cottage-interior.png',
+          src: 'images/bamboo-cottage-interior.png',
           alt: 'Bamboo cottage wash area with natural materials and a thatched roof',
           fit: 'contain',
         },
         {
-          src: '/images/cabin-porch.png',
+          src: 'images/cabin-porch.png',
           alt: 'Thatched bamboo cottage with a shaded wooden porch',
           fit: 'contain',
         },
@@ -169,44 +169,44 @@ export class HotelContent {
       id: 'cottage',
       caption: 'Cottages among the palms',
       alt: 'Thatched bungalow surrounded by tropical palms',
-      src: '/images/cottage-exterior.png',
+      src: 'images/cottage-exterior.png',
     },
     {
       id: 'bamboo-room',
       caption: 'A bamboo hideaway',
       alt: 'Warm bamboo suite with a bed and a sitting area',
-      src: '/images/bamboo-suite.png',
+      src: 'images/bamboo-suite.png',
     },
     {
       id: 'pool',
       caption: 'Poolside afternoons',
       alt: 'Outdoor pool beside a wooden sun deck',
-      src: '/images/poolside-deck.png',
+      src: 'images/poolside-deck.png',
     },
     {
       id: 'garden',
       caption: 'A little closer to the beach',
       alt: 'Beachfront garden path framed by palm trees',
-      src: '/images/beachfront-garden.png',
+      src: 'images/beachfront-garden.png',
     },
     {
       id: 'restaurant',
       caption: 'The restaurant',
       alt: 'Open-air restaurant with a timber roof and warm lighting',
-      src: '/images/restaurant-interior.png',
+      src: 'images/restaurant-interior.png',
     },
     {
       id: 'lounge',
       caption: 'Gather in the garden',
       alt: 'Outdoor lounge seating among the palms',
-      src: '/images/courtyard-lounge.png',
+      src: 'images/courtyard-lounge.png',
       fit: 'contain',
     },
     {
       id: 'beachfront-dining',
       caption: 'A table by the sea',
       alt: 'Outdoor dining tables beside clear turquoise water',
-      src: '/images/beachfront-restaurant.png',
+      src: 'images/beachfront-restaurant.png',
     },
   ];
 
@@ -217,7 +217,7 @@ export class HotelContent {
       category: 'water',
       duration: 'A memorable morning',
       description: 'Ask about a local guide and the best time to snorkel near Moalboal’s famous sardine shoal.',
-      image: '/images/sardine-run-snorkel.png',
+      image: 'images/sardine-run-snorkel.png',
       imageAlt: 'Snorkeler surrounded by a vast school of sardines underwater',
     },
     {
@@ -226,7 +226,7 @@ export class HotelContent {
       category: 'water',
       duration: 'Go at the sea’s pace',
       description: 'Find out about respectful, guided turtle encounters and current sea conditions.',
-      image: '/images/sea-turtle-watching.png',
+      image: 'images/sea-turtle-watching.png',
       imageAlt: 'Divers swimming above coral reefs alongside sea turtles',
     },
     {
@@ -235,7 +235,7 @@ export class HotelContent {
       category: 'water',
       duration: 'Easy island adventure',
       description: 'Ask the team about nearby snorkeling spots, equipment and trusted local guides.',
-      image: '/images/guided-reef-swim.png',
+      image: 'images/guided-reef-swim.png',
       imageAlt: 'Scuba diver exploring a colorful tropical coral reef',
     },
     {
@@ -244,7 +244,7 @@ export class HotelContent {
       category: 'resort',
       duration: 'A quiet afternoon',
       description: 'Take a refreshing dip, then unwind on the timber deck between coastal adventures.',
-      image: '/images/poolside-deck.png',
+      image: 'images/poolside-deck.png',
       imageAlt: 'Outdoor swimming pool beside a wooden sun deck',
     },
     {
@@ -253,7 +253,7 @@ export class HotelContent {
       category: 'resort',
       duration: 'A meal under the palms',
       description: 'Settle in for a relaxed meal at the resort restaurant and ask about current menu options.',
-      image: '/images/restaurant-interior.png',
+      image: 'images/restaurant-interior.png',
       imageAlt: 'Warmly lit open-air restaurant with a timber roof',
     },
     {
@@ -262,7 +262,7 @@ export class HotelContent {
       category: 'resort',
       duration: 'An evening at the restaurant',
       description: 'Ask about dinner service, menu options and a table for your evening by the sea.',
-      image: '/images/sunset-dinner.png',
+      image: 'images/sunset-dinner.png',
       imageAlt: 'Sunset dinner table set beside the sea',
     },
   ];
